@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meghana Kothapalli — Design Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --cream:       #FAF8F4;
+      --warm:        #F3EDE3;
+      --sand:        #E8DDD0;
+      --terra:       #C2856A;
+      --terra-light: #EDD9CE;
+      --terra-mid:   #D4A08A;
+      --sage:        #8FAF95;
+      --sage-light:  #D6E8D9;
+      --ink:         #2A2520;
+      --ink-mid:     #5A5048;
+      --ink-soft:    #9A9088;
+      --white:       #FFFFFF;
+      --nav-h:       64px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    
+    .modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 6px;
+}
+
+
+    /* COMMON */
+.proj-thumb {
+  position: relative;
+  overflow: hidden;
+}
+
+/* POSTERS (Project 1 & 3) */
+.proj-thumb.poster {
+  padding: 10px;
+  background: #f5f5f5;
+}
+
+.proj-thumb.poster img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* REELS (Project 2 & 4) */
+.proj-thumb.reel {
+  aspect-ratio: 4/3;
+}
+
+.proj-thumb.reel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* HIDE PLACEHOLDER */
+.proj-thumb img + .proj-ph {
+  display: none;
+}
+
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(250,248,244,0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sand);
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%;
+    }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--ink); text-decoration: none; letter-spacing: 0.02em; }
+    .nav-logo em { color: var(--terra); font-style: italic; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: 12px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mid); position: relative; transition: color 0.2s; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--terra); transition: width 0.25s; }
+    .nav-links a:hover { color: var(--terra); }
+    .nav-links a:hover::after { width: 100%; }
+
+    section { scroll-margin-top: var(--nav-h); }
+
+    /* HERO */
+    #home { min-height: 100vh; display: flex; align-items: center; padding: calc(var(--nav-h) + 60px) 8% 80px; position: relative; overflow: hidden; }
+    .blob { position: absolute; border-radius: 50%; pointer-events: none; opacity: 0.15; }
+    .blob.b1 { width: 500px; height: 500px; background: var(--terra); top: -100px; right: -80px; }
+    .blob.b2 { width: 260px; height: 260px; background: var(--sage); bottom: 60px; left: -60px; }
+    .hero-inner { max-width: 680px; position: relative; }
+
+    .eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ''; display: inline-block; width: 28px; height: 1px; background: var(--terra); }
+
+    h1.hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(50px, 9vw, 88px); font-weight: 300; line-height: 1.02; color: var(--ink); margin-bottom: 24px; }
+    h1.hero-name em { font-style: italic; color: var(--terra); }
+
+    .hero-desc { font-size: 16px; color: var(--ink-mid); max-width: 500px; margin-bottom: 36px; line-height: 1.85; }
+
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+    .hero-tag { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 13px; border: 1px solid var(--sand); border-radius: 20px; color: var(--ink-mid); background: var(--white); }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-fill { display: inline-block; padding: 13px 28px; background: var(--terra); color: #fff; text-decoration: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 2px; transition: background 0.2s, transform 0.15s; }
+    .btn-fill:hover { background: #a86d54; transform: translateY(-2px); }
+    .btn-ghost { display: inline-block; padding: 12px 28px; border: 1px solid var(--sand); color: var(--ink-mid); text-decoration: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 2px; background: transparent; transition: border-color 0.2s, color 0.2s, transform 0.15s; }
+    .btn-ghost:hover { border-color: var(--terra); color: var(--terra); transform: translateY(-2px); }
+
+    .hero-stats { margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--sand); display: flex; gap: 40px; }
+    .hero-stat strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 400; color: var(--ink); line-height: 1; }
+    .hero-stat span { font-size: 11px; color: var(--ink-soft); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* SHARED */
+    .sec-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .sec-label::before { content: ''; display: inline-block; width: 22px; height: 1px; background: var(--terra); }
+    .sec-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4.5vw, 46px); font-weight: 300; color: var(--ink); margin-bottom: 40px; line-height: 1.2; }
+
+    /* ABOUT */
+    #about { padding: 100px 8%; background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 240px 1fr; gap: 60px; align-items: start; }
+    .about-photo-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .about-photo-ring { width: 190px; height: 190px; border-radius: 50%; overflow: hidden; border: 3px solid var(--terra-light); background: var(--terra-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .about-photo-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-ph { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; text-align: center; font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--terra); padding: 16px; }
+    .about-name { text-align: center; }
+    .about-name strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 400; color: var(--ink); }
+    .about-name span { font-size: 11px; color: var(--ink-soft); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .about-text p { color: var(--ink-mid); margin-bottom: 18px; font-size: 15px; line-height: 1.85; }
+    .about-text p strong { color: var(--ink); font-weight: 500; }
+    .about-quote { background: var(--warm); border-left: 3px solid var(--terra); padding: 16px 20px; border-radius: 0 4px 4px 0; margin: 24px 0; font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; color: var(--ink); line-height: 1.5; }
+    .about-ig { display: inline-flex; align-items: center; gap: 8px; background: var(--terra-light); color: var(--terra); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: 500; transition: background 0.2s; }
+    .about-ig:hover { background: var(--sand); }
+
+    /* PROJECTS */
+    #projects { padding: 100px 8%; background: var(--cream); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+
+    .proj-card { background: var(--white); border: 1px solid var(--sand); border-radius: 4px; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+    .proj-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(42,37,32,0.09); }
+
+    .proj-thumb { display: block; aspect-ratio: 4/3; overflow: hidden; position: relative; text-decoration: none; background: var(--warm); }
+    .proj-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .proj-card:hover .proj-thumb img { transform: scale(1.04); }
+
+    .proj-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; }
+    .proj-ph .ico { font-size: 28px; }
+    .proj-ph .hint { position: absolute; bottom: 10px; right: 10px; background: rgba(255,255,255,0.8); font-size: 10px; padding: 3px 8px; border-radius: 8px; color: var(--ink-soft); letter-spacing: 0.04em; text-transform: none; }
+    .ct { background: var(--terra-light); color: var(--terra); }
+    .cs { background: var(--sage-light); color: #4e7d57; }
+    .cn { background: #e8e4d8; color: #7a6e55; }
+    .cb { background: #dde8ea; color: #4a7c86; }
+
+    .play-layer { position: absolute; inset: 0; background: rgba(30,24,20,0.30); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; transition: background 0.25s; }
+    .proj-thumb:hover .play-layer { background: rgba(30,24,20,0.50); }
+    .play-circle { width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,0.93); display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
+    .proj-thumb:hover .play-circle { transform: scale(1.1); }
+    .play-arrow { width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 17px solid var(--terra); margin-left: 4px; }
+    .play-lbl { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; }
+
+    .proj-body { padding: 20px 22px 24px; }
+    .proj-type { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terra); margin-bottom: 5px; }
+    .proj-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--ink); margin-bottom: 7px; line-height: 1.3; }
+    .proj-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+    .proj-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+    .proj-tag { font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; padding: 3px 9px; border-radius: 10px; background: var(--warm); color: var(--ink-mid); }
+
+    /* SKILLS */
+    #skills { padding: 100px 8%; background: var(--ink); color: var(--cream); }
+    #skills .sec-label { color: var(--terra-mid); }
+    #skills .sec-label::before { background: var(--terra-mid); }
+    #skills .sec-title { color: var(--cream); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+    .skill-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 22px 20px; }
+    .skill-box-title { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terra-mid); margin-bottom: 14px; }
+    .skill-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .skill-list li { font-size: 14px; color: rgba(250,248,244,0.8); display: flex; align-items: center; gap: 9px; }
+    .skill-list li::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--terra); flex-shrink: 0; }
+    .skills-blurbs { margin-top: 48px; padding-top: 36px; border-top: 1px solid rgba(255,255,255,0.1); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .skills-blurbs h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; font-style: italic; color: var(--cream); margin-bottom: 12px; }
+    .skills-blurbs p { font-size: 14px; color: rgba(250,248,244,0.6); line-height: 1.8; }
+
+    /* CONTACT */
+    #contact { padding: 100px 8%; background: var(--warm); text-align: center; }
+    .contact-inner { max-width: 540px; margin: 0 auto; }
+    .contact-inner .sec-label { justify-content: center; }
+    .contact-inner .sec-title { margin-bottom: 14px; }
+    .contact-inner > p { color: var(--ink-mid); margin-bottom: 36px; font-size: 15px; line-height: 1.8; }
+    .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 32px; }
+    .contact-link { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border: 1px solid var(--sand); border-radius: 2px; text-decoration: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mid); background: var(--white); transition: all 0.2s; }
+    .contact-link:hover { border-color: var(--terra); color: var(--terra); transform: translateY(-2px); }
+    .contact-note { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.06em; }
+
+    /* FOOTER */
+    footer { background: var(--ink); color: var(--ink-soft); text-align: center; padding: 26px 6%; font-size: 12px; letter-spacing: 0.06em; }
+    footer em { color: var(--terra); font-style: normal; }
+
+    /* RESPONSIVE */
+    @media (max-width: 780px) {
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .about-photo-col { flex-direction: row; align-items: center; gap: 20px; }
+      .about-name { text-align: left; }
+      .skills-blurbs { grid-template-columns: 1fr; gap: 28px; }
+      .hero-stats { gap: 24px; }
+      .nav-links { gap: 18px; }
+    }
+    @media (max-width: 520px) {
+      #home, #about, #projects, #skills, #contact { padding-left: 5%; padding-right: 5%; }
+      .nav-links a { font-size: 11px; letter-spacing: 0.07em; }
+    }
+
+    /* FADE ANIMATION */
+    .fade { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade.in { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">MK <em>·</em> Design</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Design Portfolio · 2025</p>
+    <h1 class="hero-name">Meghana<br><em>Kothapalli</em></h1>
+    <p class="hero-desc">Graphic designer &amp; video editor crafting bold, intentional visuals- from college fest campaigns to high-engagement social content.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Graphic Design</span>
+      <span class="hero-tag">Video Editing</span>
+      <span class="hero-tag">Motion Graphics</span>
+      <span class="hero-tag">Social Media</span>
+      <span class="hero-tag">B.Tech · 3rd Year</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-fill">View My Work</a>
+      <a href="#contact"  class="btn-ghost">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>2+</strong><span>Years experience</span></div>
+      <div class="hero-stat"><strong>250+</strong><span>Instagram followers</span></div>
+      <div class="hero-stat"><strong>50+</strong><span>Projects delivered</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="sec-label">About Me</p>
+  <h2 class="sec-title">Story behind the screen</h2>
+  <div class="about-grid">
+
+    <div class="about-photo-col">
+      <div class="about-photo-ring">
+        <!--
+          TO ADD YOUR PHOTO — delete the div below and replace with:
+          <img src="meghana.jpg" alt="Meghana Kothapalli">
+          Save your photo file in the same folder as this HTML.
+        -->
+        <div class="photo-ph">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" style="opacity:0.45"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Add your<br>photo here
+        </div>
+      </div>
+      <div class="about-name">
+        <strong>Meghana Kothapalli</strong>
+        <span>Designer · Video Editor</span>
+      </div>
+    </div>
+
+    <div class="about-text fade">
+      <p>
+        I'm <strong>Meghana Kothapalli</strong>, a 3rd-year B.Tech student with a creative edge blending a technical mindset with a deep love for visual storytelling. For over two years, I've been designing and editing content that doesn't just look good, but <strong>drives real engagement</strong>.
+      </p>
+      <div class="about-quote">
+        "Structure where creatives improvise. Creativity where engineers stay safe."
+      </div>
+      <p>
+        My work spans <strong>promotional posters, social media edits,</strong> and <strong>video content for college fests</strong>, each project an opportunity to tell a story with purpose and aesthetic precision.
+      </p>
+      <p>
+        I create content for my own Instagram page, which has grown to <strong>250+ followers</strong>, a testament to my understanding of what makes content connect with real audiences.
+      </p>
+      <a href="https://www.instagram.com/megha.chithralu" 
+      target="_blank" 
+      rel="noopener"
+      class="about-ig">
+  ◈   &nbsp;Instagram · 250+ Followers
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="sec-label">Selected Work</p>
+  <h2 class="sec-title">Projects &amp; Work</h2>
+  <div class="projects-grid">
+
+    <!-- PROJECT 1 — Static poster
+         TO ADD YOUR IMAGE: inside .proj-thumb below,
+         add <img src="your-poster.jpg" alt="..."> as the first child.
+         The colored placeholder will be hidden automatically. -->
+    <div class="proj-card fade">
+      <div class="proj-thumb poster" onclick="openModal('tedx.webp')">
+      <img src="tedx.webp" alt="College Event Poster">
+        <div class="proj-ph ct">
+          <span class="ico">✦</span>
+          College Fest Poster
+          <span class="hint">tedx.webp</span>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-type">Poster Design</p>
+        <h3 class="proj-title">College Event</h3>
+        <p class="proj-desc">Promotional poster - A bold and visually striking speaker lineup poster designed to build anticipation and elevate the identity of a TEDx-style college event.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Illustrator</span>
+          <span class="proj-tag">Canva</span>
+          <span class="proj-tag">Print</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 — Instagram Reel
+         TO SET UP:
+         1. Replace href with your actual reel link (3 dots on reel → Copy Link)
+         2. Add <img src="reel1-thumb.jpg" alt="..."> inside .proj-thumb
+            as the first child (before the play-layer div)  -->
+    <div class="proj-card fade">
+  <a href="https://www.instagram.com/reel/DP_aE3xk00z/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     class="proj-thumb reel">
+
+    <!-- ✅ IMAGE MUST BE FIRST -->
+    <img src="reel1.jpg" alt="Instagram Reel">
+
+    <div class="proj-ph cs">
+      <span class="ico">▶</span>
+      Instagram Reel
+      <span class="hint">reel1.jpg</span>
+    </div>
+
+    <div class="play-layer">
+      <div class="play-circle"><div class="play-arrow"></div></div>
+      <span class="play-lbl">Watch on Instagram</span>
+    </div>
+
+  </a>
+
+  <div class="proj-body">
+    <p class="proj-type">Video Edit</p>
+    <h3 class="proj-title">Social Media Reels</h3>
+    <p class="proj-desc">Short-form video edits - Instagram reel crafted with smooth transitions and storytelling cuts to maximize engagement and audience retention.</p>
+    <div class="proj-tags">
+      <span class="proj-tag">Capcut</span>
+      <span class="proj-tag">Reels</span>
+    </div>
+  </div>
+</div>
+
+    <!-- PROJECT 3 — Static event graphic
+         TO ADD YOUR IMAGE: add <img src="event-graphic.jpg" alt="...">
+         inside .proj-thumb as the first child. -->
+    <div class="proj-card fade">
+      <div class="proj-thumb poster" onclick="openModal('auconnects.webp')">
+        <img src="auconnects.webp" alt="College Fest Poster">
+        <div class="proj-ph cn">
+          <span class="ico">◈</span>
+          Event Graphic
+          <span class="hint">Add event-graphic.jpg</span>
+        </div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-type">Graphic Design</p>
+        <h3 class="proj-title">Event Promotions</h3>
+        <p class="proj-desc">Multi-format graphics for college events- Instagram posts, stories, and digital banners in one cohesive brand kit.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Canva</span>
+          <span class="proj-tag">Branding</span>
+          <span class="proj-tag">Social</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 4 — Second Instagram Reel
+         TO SET UP: same as Project 2.
+         Replace href with your second reel link and add reel2-thumb.jpg -->
+    <div class="proj-card fade">
+      <a href="https://www.instagram.com/reel/DO0xVcKE54B/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+         target="_blank" rel="noopener" class="proj-thumb reel">
+         <img src="reel2.webp" alt="Instagram Reel">
+        <div class="proj-ph cb">
+          <span class="ico">▣</span>
+          Instagram Reel 2
+          <span class="hint">Add reel2-thumb.jpg</span>
+        </div>
+        <div class="play-layer">
+          <div class="play-circle"><div class="play-arrow"></div></div>
+          <span class="play-lbl">Watch on Instagram</span>
+        </div>
+      </a>
+      <div class="proj-body">
+        <p class="proj-type">Content Design</p>
+        <h3 class="proj-title">Content Work</h3>
+        <p class="proj-desc">A visually engaging reel focused on aesthetic composition and pacing, designed to capture attention within the first few seconds.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Capcut</span>
+          <span class="proj-tag">Typography</span>
+          <span class="proj-tag">Filmora</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="sec-label">Skills &amp; Tools</p>
+  <h2 class="sec-title">What I work with</h2>
+  <div class="skills-grid">
+    <div class="skill-box fade">
+      <p class="skill-box-title">Design Tools</p>
+      <ul class="skill-list">
+        <li>Canva</li>
+        <li>Picsart</li>
+      </ul>
+    </div>
+    <div class="skill-box fade">
+      <p class="skill-box-title">Video Editing</p>
+      <ul class="skill-list">
+        <li>CapCut</li>
+        <li>Filmora</li>
+        <li>Alight Motion</li>
+        <li>DaVinci Resolve</li>
+      </ul>
+    </div>
+    <div class="skill-box fade">
+      <p class="skill-box-title">Content Creation</p>
+      <ul class="skill-list">
+        <li>Social Media Strategy</li>
+        <li>Promotional Posters</li>
+        <li>Motion Graphics</li>
+        <li>Reel Editing</li>
+      </ul>
+    </div>
+    <div class="skill-box fade">
+      <p class="skill-box-title">Soft Skills</p>
+      <ul class="skill-list">
+        <li>Visual Storytelling</li>
+        <li>Brand Identity</li>
+        <li>Brief-to-Execution</li>
+        <li>Fast Turnaround</li>
+      </ul>
+    </div>
+  </div>
+  <div class="skills-blurbs">
+    <div class="fade">
+      <h3>Technical edge</h3>
+      <p>As a B.Tech student, I bring systematic thinking to every creative brief understanding structure, iteration, and problem-solving in ways pure arts students often don't.</p>
+    </div>
+    <div class="fade">
+      <h3>Content intuition</h3>
+      <p>250+ Instagram followers and hands-on college fest campaigns mean I understand real audiences, not just what looks good, but what actually performs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="sec-label">Let's Connect</p>
+    <h2 class="sec-title">Open to paid internships &amp; collaborations</h2>
+
+    <p>
+      Whether you have a design brief, an internship opportunity, or just want to talk creative work - my inbox is always open.
+    </p>
+
+    <div class="contact-links">
+      
+      <!-- Email -->
+      <a href="mailto:megha.k0921@gmail.com" class="contact-link">
+        ✉ &nbsp;Email Me
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/megha.chithralu" 
+         target="_blank" 
+         rel="noopener noreferrer"
+         class="contact-link">
+        ◈ &nbsp;Instagram
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/meghana-kothapalli-1812ab250"  
+         target="_blank" 
+         rel="noopener noreferrer"
+         class="contact-link">
+        ◉ &nbsp;LinkedIn
+      </a>
+
+      <a href="tel:+919876543210" class="contact-link">
+  ☎ &nbsp;+91 76709 63541
+</a>
+
+    </div>
+
+    <p class="contact-note">
+      Based in India &nbsp;·&nbsp; Available for remote &amp; on-site opportunities
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>© 2025 <em>Meghana Kothapalli</em> &nbsp;·&nbsp; Designed &amp; built with intention</footer>
+
+<script>
+  // Smooth nav scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Fade-up on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('in'), i * 90);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+  function openModal(src) {
+  const modal = document.getElementById("imageModal");
+  const img = document.getElementById("modalImg");
+
+  img.src = src;
+  modal.style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("imageModal").style.display = "none";
+}
+
+
+</script>
+
+<div id="imageModal" class="modal" onclick="closeModal()">
+  <img id="modalImg" src="">
+</div>
+
+</body>
+</html>
